@@ -11,11 +11,11 @@ auth:
 
 masquerade:
   type: proxy
-  proxy: 
+  proxy:
     url: unix:///var/run/caddy/caddy.sock
     xForwarded: true
-  listenHTTP: :80 
-  listenHTTPS: :443 
+  listenHTTP: :80
+  listenHTTPS: :443
   forceHTTPS: true
 
 outbounds:
@@ -25,7 +25,8 @@ outbounds:
       addr: warp:1080
 
 acl:
-  inline: 
+  inline:
     - warp(geoip:TELEGRAM)
     - warp(geoip:FACEBOOK)
+    - warp(geosite:YOUTUBE)
     - direct(all)
