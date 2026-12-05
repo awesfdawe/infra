@@ -1,6 +1,6 @@
 services:
   lldap:
-    image: lldap/lldap:v0.6.3
+    image: lldap/lldap:v0.6.4
     container_name: lldap
     volumes:
       - /mnt/docker-volumes/authelia/lldap/data:/data
